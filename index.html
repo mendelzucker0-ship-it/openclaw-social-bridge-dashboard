@@ -1,60 +1,21 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta http-equiv="refresh" content="60" />
-  <title>OpenClaw Social Bridge — Progress Dashboard</title>
-  <style>
-    :root { color-scheme: dark; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background:#090b10; color:#eef2ff; }
-    body { margin:0; min-height:100vh; display:grid; place-items:center; padding:32px; }
-    main { width:min(920px, 100%); }
-    .card { background:linear-gradient(180deg,#141824,#0f1320); border:1px solid #263044; border-radius:24px; padding:28px; box-shadow:0 20px 70px rgba(0,0,0,.35); }
-    h1 { margin:0 0 8px; font-size:clamp(28px,5vw,48px); letter-spacing:-.04em; }
-    .muted { color:#9aa7bd; }
-    .pill { display:inline-flex; align-items:center; gap:8px; background:#172033; border:1px solid #33415e; border-radius:999px; padding:8px 12px; margin:14px 0 24px; font-size:14px; }
-    .dot { width:10px; height:10px; border-radius:999px; background:#facc15; box-shadow:0 0 18px #facc15; }
-    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; margin:22px 0; }
-    .box { background:#0b1020; border:1px solid #263044; border-radius:18px; padding:18px; }
-    .box strong { display:block; margin-bottom:8px; }
-    ul { margin:8px 0 0; padding-left:20px; }
-    li { margin:7px 0; }
-    a { color:#8ab4ff; }
-    .bar { height:12px; background:#1b2436; border-radius:999px; overflow:hidden; margin-top:10px; }
-    .fill { height:100%; width:18%; background:linear-gradient(90deg,#60a5fa,#a78bfa); border-radius:999px; }
-    footer { margin-top:18px; font-size:13px; color:#7d89a1; }
-  </style>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>OpenClaw Social Bridge Dashboard</title>
+<style>
+:root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#080b12;color:#edf3ff;color-scheme:dark}body{margin:0;padding:28px}main{max-width:1050px;margin:0 auto}.top{display:flex;justify-content:space-between;gap:18px;align-items:flex-start;flex-wrap:wrap}.card{background:linear-gradient(180deg,#151b2b,#0f1422);border:1px solid #28344e;border-radius:22px;padding:22px;box-shadow:0 20px 70px #0008}h1{font-size:clamp(30px,5vw,54px);letter-spacing:-.05em;margin:0 0 6px}.muted{color:#9aa8c0}.pill{display:inline-flex;gap:8px;align-items:center;border:1px solid #354463;border-radius:999px;padding:8px 12px;background:#11192b}.dot{width:10px;height:10px;border-radius:50%;background:#22c55e;box-shadow:0 0 18px #22c55e}.bar{height:15px;background:#1a2438;border-radius:999px;overflow:hidden;margin:12px 0}.fill{height:100%;background:linear-gradient(90deg,#38bdf8,#a78bfa);border-radius:999px;transition:width .3s}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:16px}.item{border:1px solid #26344d;background:#0a1020;border-radius:16px;padding:15px}.item strong{display:block;margin-bottom:7px}.done{color:#86efac}.in_progress{color:#fde68a}.needs_decision{color:#fca5a5}code{background:#060914;border:1px solid #273348;border-radius:8px;padding:2px 6px}a{color:#93c5fd}pre{white-space:pre-wrap;word-break:break-word}.small{font-size:13px}</style>
 </head>
-<body>
-<main>
-  <div class="card">
-    <h1>OpenClaw Social Bridge</h1>
-    <p class="muted">Live progress dashboard for the standalone bridge + OpenClaw plugin adapter.</p>
-    <div class="pill"><span class="dot"></span><span>Building now — dashboard auto-refreshes every 60s</span></div>
-
-    <div class="box">
-      <strong>Overall progress</strong>
-      <div class="bar"><div class="fill"></div></div>
-      <p class="muted">Repo initialized. Coding agent is scaffolding TypeScript core, social connectors, AppleScript runner, tests, and docs.</p>
-    </div>
-
-    <div class="grid">
-      <div class="box"><strong>Core bridge</strong><span class="muted">Queued / in progress</span></div>
-      <div class="box"><strong>OpenClaw adapter</strong><span class="muted">Queued</span></div>
-      <div class="box"><strong>AppleScript runner</strong><span class="muted">Queued</span></div>
-      <div class="box"><strong>Social connectors</strong><span class="muted">YouTube, Instagram, TikTok, X, Facebook</span></div>
-    </div>
-
-    <div class="box">
-      <strong>Links</strong>
-      <ul>
-        <li><a href="https://github.com/mendelzucker0-ship-it/openclaw-social-bridge">Private code repo</a></li>
-        <li><a href="https://github.com/mendelzucker0-ship-it/openclaw-social-bridge-dashboard">Dashboard source</a></li>
-      </ul>
-    </div>
-
-    <footer>Last dashboard update: 2026-04-23 16:31 EDT</footer>
-  </div>
-</main>
-</body>
-</html>
+<body><main>
+<div class="top"><div><h1>OpenClaw Social Bridge</h1><p class="muted">Actual progress from the local repo/build state — refreshes every 10 seconds.</p></div><div class="pill"><span class="dot"></span><span id="phase">Loading…</span></div></div>
+<section class="card"><strong>Overall progress</strong><div class="bar"><div id="fill" class="fill" style="width:0%"></div></div><p id="summary" class="muted"></p></section>
+<div class="grid"><section class="card"><strong>Repo</strong><pre id="repo" class="small"></pre></section><section class="card"><strong>Checks</strong><pre id="checks" class="small"></pre></section></div>
+<section class="card" style="margin-top:16px"><strong>Deliverables</strong><div id="deliverables" class="grid"></div></section>
+<section class="card" style="margin-top:16px"><strong>Agents</strong><div id="agents" class="grid"></div></section>
+<section class="card" style="margin-top:16px"><strong>Links</strong><p><a href="http://localhost:8787/">Localhost dashboard</a> · <a href="http://192.168.1.208:8787/">LAN dashboard</a></p><p class="muted small">If you open this from your phone, use the LAN link while on the same Wi‑Fi. For outside-Wi‑Fi access I need to start a tunnel.</p></section>
+<p class="muted small">Last loaded by browser: <span id="loaded"></span></p>
+</main><script>
+async function load(){const r=await fetch('status.json?ts='+Date.now());const s=await r.json();phase.textContent=s.phase;fill.style.width=s.progress+'%';summary.textContent=`${s.progress}% • updated ${s.updatedAt}`;repo.textContent=`branch: ${s.repo.branch}\ncommit: ${s.repo.commit} — ${s.repo.commitMessage}\ndirty files: ${s.repo.dirtyFiles}\nsource files: ${s.repo.sourceFiles}\ntest files: ${s.repo.testFiles}`;checks.textContent=`build: ${s.checks.build}\ntests: ${s.checks.tests}\npush: ${s.checks.push}`;deliverables.innerHTML=s.deliverables.map(d=>`<div class="item"><strong>${d.name}</strong><span class="${d.state}">${d.state.replace('_',' ')}</span>${d.count?`<div class="muted small">count: ${d.count}</div>`:''}</div>`).join('');agents.innerHTML=s.agents.map(a=>`<div class="item"><strong>${a.name}</strong><div class="muted small">${a.model}</div><span class="${a.state==='complete'?'done':'in_progress'}">${a.state}</span><div class="muted small">${a.result||''}</div></div>`).join('');loaded.textContent=new Date().toLocaleString();}
+load().catch(e=>{summary.textContent='Dashboard failed to load status.json: '+e.message});setInterval(load,10000);
+</script></body></html>
